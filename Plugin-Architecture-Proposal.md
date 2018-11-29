@@ -10,3 +10,9 @@ Gluegun makes it easy to add new commands to CLI using a plugin. Currently each 
 
 Each category is designed such that they could support multiple providers. But the core support only cloudformation as a provider. If anyone wants to add an additional provider, they have either have to write a new plugin with a different name or contribute code back to core plugin if they want to keep the name of the command common. For instance, if someone wants to add auth which uses a different provider, then they either have to create a new plugin `amplify-category-auth-foo` and the command that they will have to run `amplify auth-foo add` instead of running `amplify auth add`. If they want to support `amplify auth add` then they will have to contribute their plugin data to `amplify-category-auth` which means that core team will have to either give access to the repo or take up the maintenance. 
 
+The Gluegun plugin system does not enforce any consistent interface implementation on any plugin. Each and every plugin can access configuration value of other plugin and can update it without realizing it might be overwriting some changes, which makes it harder to debug
+
+Each plugin gets context/toolbox object when they are invoked. There is no guarantee what methods are available to each plugin as it depends on the plugins instantiated. 
+
+No dependency management. If a plugin depends on another plugin, they have to manage the dependency on their own. 
+
