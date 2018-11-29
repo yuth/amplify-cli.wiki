@@ -16,3 +16,7 @@ Each plugin gets context/toolbox object when they are invoked. There is no guara
 
 No dependency management. If a plugin depends on another plugin, they have to manage the dependency on their own. 
 
+Plugin loading is slower. It involves loading all the commands that are in the plugin directory
+
+## Proposed change
+
