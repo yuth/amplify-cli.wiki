@@ -42,7 +42,7 @@ Each plugin will describe what it provides and what are their dependencies in `p
 A plugin will be loaded only if they have all the dependencies avaliable. 
 
 ### Plug-in interface
-### Plugin base
+#### Plugin base
 ```ts
 class AmplifyPlugin {
   public name: string
@@ -51,6 +51,28 @@ class AmplifyPlugin {
   constructor(deps, config) {
   }
   
+}
+```
+
+#### Provider
+```ts
+class AmplifyProvider extends AmplifyPlugin {
+  init: () => void
+
+  initEnv: () => void
+
+  push: (resourceName?: string) => void
+
+  addResource?: (category: string, resourceName: string, resource: object) => void
+
+  addEnvSpecificResource?: (category: string, resourceName: string, resource: object) => void
+
+  configure: () => void
+
+  deleteEnv: (envName: string) => void
+
+  deleteProject:() => void
+
 }
 ```
 #### Category
@@ -63,8 +85,6 @@ class AmplifyCategory extends AmplifyPlugin {
 
   update?:(params: object) => void
 
-  addExternal?:(spec?: object) => void
-
-  updateExternal?:(spec?: object) => void
+  ensureCategory?: (spec?: object) => void
 }
 ```
