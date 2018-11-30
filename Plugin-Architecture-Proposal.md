@@ -40,3 +40,27 @@ Each plugin will describe what it provides and what are their dependencies in `p
 ```
 
 A plugin will be loaded only if they have all the dependencies avaliable. 
+
+### Plug-in interface
+
+#### Category
+```ts
+class AmplifyCategory {
+  public name: string
+  private deps: { name: string, value: AmplifyCategory}
+  private config: object
+
+  constructor(dependcies, config) {
+
+  }
+  add?:(params: object) => void
+
+  remove?:(params: object) => void
+
+  update?:(params: object) => void
+
+  addExternal?:(spec?: object) => void
+
+  updateExternal?:(spec?: object) => void
+}
+```
