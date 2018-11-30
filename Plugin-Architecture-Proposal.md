@@ -22,7 +22,8 @@ Plugin loading is slower. It involves loading all the commands that are in the p
 The CLI would support 3 types of plugin as it already does
 1. Provider
 2. Category
-3. General purpose
+3. Frontend
+4. General purpose
 
 Each plugin will describe what it provides and what are their dependencies in `package.json`
 ```json
