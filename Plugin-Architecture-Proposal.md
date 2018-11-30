@@ -19,4 +19,24 @@ No dependency management. If a plugin depends on another plugin, they have to ma
 Plugin loading is slower. It involves loading all the commands that are in the plugin directory
 
 ## Proposed change
+The CLI would support 3 types of plugin as it already does
+1. Provider
+2. Category
+3. General purpose
 
+Each plugin will describe what it provides and what are their dependencies in `package.json`
+```json
+{
+  "name": "amplify-category-foo",
+  "version": "0.1.0",
+  "dependencies": {},
+  "amplify": {
+    "name": "amplify-category-name",
+    "type": "category",
+    "depends": 
+      ["amplify-category-bar", "aws-cloudformation"]
+  }
+}
+```
+
+A plugin will be loaded only if they have all the dependencies avaliable. 
