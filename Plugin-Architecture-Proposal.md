@@ -136,5 +136,6 @@ class AmplifyFrontendPlugin extends AmplifyPlugin {
   scanProject: () => void
   configure:() => void
   publish:() => void
+  generateFrontendConfigs: () => void
 }
 ```
