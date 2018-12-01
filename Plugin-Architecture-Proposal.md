@@ -43,6 +43,39 @@ Each plugin will describe what it provides and what are their dependencies in `p
 A plugin will be loaded only if they have all the dependencies avaliable. 
 
 ### Plug-in interface
+
+#### utils
+```ts
+// ResourceManager
+class ResourceManager {
+  private pluginName: string;
+  private env: string;
+
+  constructor(pluginName: string, env: string) {
+
+  }
+  loadResource(resourceName: string): object {
+    return {}
+  }
+  saveResource(resourceName: string, value: object): void {
+
+  }
+  removeResource(resourceName: string): void {
+
+  }
+  addEnvSpecifcResource(resourceName: string): object {
+    return {}
+  }
+  saveEnvSpecificResource(resourceName: string, value: object): void {
+
+  }
+  removeEnvSpecificResource(resourceName: string): void {
+
+  }
+
+}
+
+```
 #### Plugin base
 ```ts
 class AmplifyPlugin {
@@ -58,6 +91,12 @@ class AmplifyPlugin {
 #### Provider
 ```ts
 class AmplifyProvider extends AmplifyPlugin {
+  private resourceManager: ResourceManager;
+  constructor (config: {}, resourceManager: ResourceManager) {
+    super(config);
+    this.resourceManager = resourceManager;
+  }
+
   init: () => void
 
   initEnv: () => void
