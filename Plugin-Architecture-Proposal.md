@@ -90,7 +90,7 @@ class AmplifyPlugin {
 
 #### Provider
 ```ts
-class AmplifyProvider extends AmplifyPlugin {
+class AmplifyProviderPlugin extends AmplifyPlugin {
   private resourceManager: ResourceManager;
   constructor (config: {}, resourceManager: ResourceManager) {
     super(config);
@@ -117,7 +117,7 @@ class AmplifyProvider extends AmplifyPlugin {
 ```
 #### Category
 ```ts
-class AmplifyCategory extends AmplifyPlugin {
+class AmplifyCategoryPlugin extends AmplifyPlugin {
   
   add?:(params: object) => void
 
@@ -126,5 +126,15 @@ class AmplifyCategory extends AmplifyPlugin {
   update?:(params: object) => void
 
   ensureCategory?: (spec?: object) => void
+}
+```
+
+#### Frontend
+```ts
+class AmplifyFrontendPlugin extends AmplifyPlugin {
+  init: () => void
+  scanProject: () => void
+  configure:() => void
+  publish:() => void
 }
 ```
